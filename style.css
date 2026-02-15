@@ -1,0 +1,398 @@
+/* ULTRA-MINIMALIST THEME */
+:root {
+    --bg-color: #050505;
+    --text-color: #ffffff;
+    --border-color: #333333;
+    --accent-color: #ffffff;
+    --hover-bg: #222222;
+    --input-bg: transparent;
+    --shadow: none;
+    --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --radius: 0px;
+    /* Sharp edges for that brutalist/minimalist feel */
+}
+
+body.light-mode {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #e5e5e5;
+    --accent-color: #000000;
+    --hover-bg: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    padding: 4vw;
+    /* Responsive padding */
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 8rem);
+    /* Massive responsive text */
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+    width: 100%;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+p,
+label,
+input,
+button {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+/* Layout */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+}
+
+@media (min-width: 900px) {
+    .app-container {
+        grid-template-columns: 400px 1fr;
+        /* Split layout on large screens */
+        align-items: start;
+    }
+
+    .app-header {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+#theme-toggle {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    right: auto;
+    top: auto;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 10px;
+    cursor: pointer;
+    /* Circle toggle */
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    /* Back in/out */
+    z-index: 1000;
+}
+
+#theme-toggle:hover {
+    transform: rotate(180deg) scale(1.2);
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px rgba(125, 125, 125, 0.3);
+}
+
+#theme-toggle:active {
+    transform: rotate(180deg) scale(0.9);
+}
+
+/* Form Section */
+.form-section {
+    position: sticky;
+    top: 2rem;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+}
+
+/* Underlined Inputs */
+input {
+    width: 100%;
+    padding: 0.5rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 1.25rem;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-bottom-color: var(--text-color);
+}
+
+input::placeholder {
+    color: var(--border-color);
+    opacity: 0.5;
+}
+
+/* Buttons */
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 1.25rem;
+    background: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* Smooth spring-like easing */
+    border-radius: 9999px;
+    /* Pill shape */
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-3px) scale(1.02);
+    /* Lift and grow */
+    box-shadow: 0 10px 20px -10px rgba(125, 125, 125, 0.5);
+    /* Glow effect */
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+    /* Press down */
+    box-shadow: 0 5px 10px -5px rgba(125, 125, 125, 0.5);
+}
+
+/* Ripple Effect Setup (optional js enhancement, but css active works well) */
+
+/* Search */
+.controls-section {
+    margin-bottom: 2rem;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-bar svg {
+    margin-right: 1rem;
+    opacity: 0.5;
+}
+
+/* Contact List Grid */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Minimalist Cards */
+.contact-card {
+    border: 1px solid var(--border-color);
+    background: transparent;
+    padding: 2rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: grab;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card:hover {
+    border-color: var(--text-color);
+    transform: translateY(-5px);
+}
+
+.contact-card.dragging {
+    opacity: 0.5;
+    background: var(--hover-bg);
+}
+
+/* Initials Avatar - Large & Bold */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.contact-avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--text-color);
+    color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+    /* Keep circular avatar for contrast */
+}
+
+/* Action Buttons */
+.contact-actions {
+    display: flex;
+    gap: 1rem;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.contact-card:hover .contact-actions {
+    opacity: 1;
+}
+
+/* Action Buttons */
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy */
+}
+
+.action-btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+    transform: scale(1.15) rotate(5deg);
+}
+
+.action-btn:active {
+    transform: scale(0.9);
+}
+
+/* Card Typography */
+.contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.detail-item svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Toast */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.toast {
+    background: var(--text-color);
+    color: var(--bg-color);
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.error {
+    background: #ff3333;
+    color: white;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+}
+
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
